@@ -28,9 +28,9 @@
   html, body { margin: 0; padding: 0; background: #F5F1EA; }
   body { overscroll-behavior-y: none; }
   * { box-sizing: border-box; }
-  a { color: #2A2220; text-decoration: none; }
+  a { color: #3d2616; text-decoration: none; }
   a:hover { color: #C9A24D; }
-  ::selection { background: #C9A24D; color: #1A1614; }
+  ::selection { background: #C9A24D; color: #2b190e; }
   .mobile-label { display: none; }
   .mobile-parallax-frame { display: none; }
 
@@ -103,14 +103,14 @@
   @media (max-width: 760px) { .site-header .header-badge { display:none; } .site-header .lk-sep { display:none; } .hero-badge { margin-bottom:-4px; } .metodo-badge { padding:6px 13px 6px 10px; } .metodo-badge img { height:19px; } .metodo-badge b { font-size:9.5px; } }
 </style>
 </helmet>
-<div class="site-shell" style="position:relative; background:#F5F1EA; font-family:Poppins,system-ui,sans-serif; color:#1A1614; overflow-x:hidden;">
+<div class="site-shell" style="position:relative; background:#F5F1EA; font-family:Poppins,system-ui,sans-serif; color:#2b190e; overflow-x:hidden;">
 
   <div class="parallax-stage" style="position:fixed; top:0; left:0; width:70vw; height:100vh; pointer-events:none; background:#F5F1EA; overflow:hidden;">
     <canvas class="parallax-canvas" ref="{{ canvasRef }}" width="1280" height="720" aria-hidden="true" style="width:100%; height:100%; object-fit:contain; display:block; mix-blend-mode:multiply; filter:sepia(0.45) saturate(0.85) brightness(1.02); transform-origin:44% 56%; will-change:transform;"></canvas>
     <img class="mobile-parallax-frame" ref="{{ mobileFrameRef }}" src="seq/build/21.jpg" alt="" aria-hidden="true" />
   </div>
 
-  <header class="site-header" style="position:fixed; top:0; left:0; right:0; z-index:40; display:flex; align-items:center; justify-content:space-between; gap:24px; padding:16px 4vw 16px 5vw; background:rgba(20,16,14,0.9); backdrop-filter:blur(12px); border-bottom:1px solid rgba(201,162,77,0.28);">
+  <header class="site-header" style="position:fixed; top:0; left:0; right:0; z-index:40; display:flex; align-items:center; justify-content:space-between; gap:24px; padding:16px 4vw 16px 5vw; background:rgba(43,25,14,0.9); backdrop-filter:blur(12px); border-bottom:1px solid rgba(201,162,77,0.28);">
     <div class="brand-lockup"><img class="site-logo" src="brand/logo-vse-mark.png" alt="VSE Negócios e Imóveis" style="height:52px; width:auto; display:block;" /><span class="lk-sep"></span><div class="metodo-badge header-badge" role="img" aria-label="Método Portes Negócios e Construção"><img src="brand/logo-portes.png" alt="" /><span class="mb-sep"></span><span class="mb-text"><b>MÉTODO PORTES</b><i>NEGÓCIOS E CONSTRUÇÃO</i></span></div></div>
     <div class="header-actions" style="display:flex; align-items:center; gap:22px;">
       <span class="phase-label" style="font-family:Poppins,sans-serif; font-size:10px; letter-spacing:0.16em; color:rgba(245,241,234,0.62);">{{ phaseLabel }}</span>
@@ -119,8 +119,8 @@
   </header>
 
   <section class="story-section hero-section" data-screen-label="01 Hero" style="position:relative; z-index:10; min-height:100vh; display:grid; grid-template-columns:1fr minmax(0,600px); align-items:center; gap:3vw; padding:150px 5vw 90px;">
-    <div style="justify-self:start; align-self:flex-end; margin-bottom:6vh; margin-left:1vw; display:flex; flex-direction:column; align-items:flex-start; gap:18px; padding:28px 32px 30px; border-radius:20px; background:rgba(245,241,234,0.72); backdrop-filter:blur(8px); box-shadow:0 10px 40px rgba(26,22,20,0.08);">
-      <h2 style="margin:0; max-width:8em; font-size:clamp(22px,2.3vw,32px); font-weight:500; line-height:1.16; letter-spacing:-0.02em; color:#1A1614; text-wrap:pretty;">Role a página para entender mais</h2>
+    <div style="justify-self:start; align-self:flex-end; margin-bottom:6vh; margin-left:1vw; display:flex; flex-direction:column; align-items:flex-start; gap:18px; padding:28px 32px 30px; border-radius:20px; background:rgba(245,241,234,0.72); backdrop-filter:blur(8px); box-shadow:0 10px 40px rgba(43,25,14,0.08);">
+      <h2 style="margin:0; max-width:8em; font-size:clamp(22px,2.3vw,32px); font-weight:500; line-height:1.16; letter-spacing:-0.02em; color:#2b190e; text-wrap:pretty;">Role a página para entender mais</h2>
       <div style="width:1px; height:60px; background:linear-gradient(180deg, #A6231B 0%, rgba(166,35,27,0) 100%);"></div>
     </div>
 
@@ -133,14 +133,14 @@
       <h1 style="margin:0; font-size:clamp(34px,3.6vw,56px); font-weight:700; line-height:1.06; letter-spacing:-0.03em; text-wrap:pretty;"><span style="font-family:'Playfair Display',serif; font-weight:500; font-style:italic; letter-spacing:0; color:#A6231B;">Você</span> pode ter mais <span style="font-family:'Playfair Display',serif; font-weight:500; font-style:normal; letter-spacing:0; color:#A6231B;">capacidade</span> para <span style="font-family:'Playfair Display',serif; font-weight:500; font-style:italic; letter-spacing:0; color:#A6231B;">investir</span> no mercado imobiliário do que imagina.</h1>
       <p style="margin:0; font-size:17px; line-height:1.62; color:#4A403A; text-wrap:pretty;">Descubra como sua capacidade financeira pode ser utilizada para movimentar capital de terceiros e construir patrimônio — sem precisar bancar sozinho toda a operação.</p>
       <div class="hero-cta" style="display:flex; flex-direction:column; align-items:flex-start; gap:12px;">
-        <a href="analise/" data-portes-cta="cta_02" data-portes-position="2" data-portes-location="01 Hero" style="display:inline-flex; align-items:center; gap:14px; white-space:nowrap; background:#C9A24D; color:#1A1614; font-family:Poppins,sans-serif; font-size:12.5px; font-weight:500; letter-spacing:0.11em; padding:21px 32px; border-radius:999px; box-shadow:0 16px 38px rgba(26,22,20,0.14);" style-hover="background:#1A1614; color:#F5F1EA;">DESCOBRIR MEU POTENCIAL IMOBILIÁRIO <span style="font-size:15px;">→</span></a>
+        <a href="analise/" data-portes-cta="cta_02" data-portes-position="2" data-portes-location="01 Hero" style="display:inline-flex; align-items:center; gap:14px; white-space:nowrap; background:#C9A24D; color:#2b190e; font-family:Poppins,sans-serif; font-size:12.5px; font-weight:500; letter-spacing:0.11em; padding:21px 32px; border-radius:999px; box-shadow:0 16px 38px rgba(43,25,14,0.14);" style-hover="background:#2b190e; color:#F5F1EA;">DESCOBRIR MEU POTENCIAL IMOBILIÁRIO <span style="font-size:15px;">→</span></a>
         <span style="font-family:Poppins,sans-serif; font-size:11px; letter-spacing:0.1em; color:#7A6F66;">Leva aproximadamente 3 minutos.</span>
       </div>
     </div>
   </section>
 
   <section id="pergunta-chave" class="story-section question-section" ref="{{ sec2Ref }}" data-screen-label="02 A pergunta" style="position:relative; z-index:10; min-height:100vh; display:grid; grid-template-columns:1fr minmax(0,660px); align-items:center; gap:3vw; padding:110px 5vw;">
-    <div style="justify-self:start; margin-left:1vw; display:flex; flex-direction:column; align-items:flex-start; gap:20px; padding:32px 34px 34px; border-radius:20px; background:rgba(245,241,234,0.74); backdrop-filter:blur(8px); box-shadow:0 10px 40px rgba(26,22,20,0.08);">
+    <div style="justify-self:start; margin-left:1vw; display:flex; flex-direction:column; align-items:flex-start; gap:20px; padding:32px 34px 34px; border-radius:20px; background:rgba(245,241,234,0.74); backdrop-filter:blur(8px); box-shadow:0 10px 40px rgba(43,25,14,0.08);">
       <span style="font-family:Poppins,sans-serif; font-size:11px; letter-spacing:0.2em; color:#7A6F66;">A PERGUNTA DEIXA DE SER</span>
       <div style="position:relative; display:inline-block;">
         <span style="{{ wrongStyle }}">“Quanto dinheiro eu tenho?”</span>
@@ -148,12 +148,12 @@
       </div>
       <div style="{{ rightQStyle }}">
         <span style="font-family:Poppins,sans-serif; font-size:11px; letter-spacing:0.2em; color:#7A6F66;">E PASSA A SER</span>
-        <span style="display:block; margin-top:14px; font-size:clamp(26px,2.9vw,42px); font-weight:700; line-height:1.06; letter-spacing:-0.03em; color:#1A1614; text-wrap:pretty;">“Quanto <span style="font-family:'Playfair Display',serif; font-weight:500; font-style:normal; letter-spacing:0; color:#A6231B;">capital</span> eu consigo movimentar?”</span>
+        <span style="display:block; margin-top:14px; font-size:clamp(26px,2.9vw,42px); font-weight:700; line-height:1.06; letter-spacing:-0.03em; color:#2b190e; text-wrap:pretty;">“Quanto <span style="font-family:'Playfair Display',serif; font-weight:500; font-style:normal; letter-spacing:0; color:#A6231B;">capital</span> eu consigo movimentar?”</span>
         <div style="{{ underlineStyle }}"></div>
       </div>
     </div>
 
-    <div style="display:flex; flex-direction:column; gap:30px; background:rgba(26,22,20,0.92); backdrop-filter:blur(3px); color:#F5F1EA; padding:52px 46px; border-radius:26px;">
+    <div style="display:flex; flex-direction:column; gap:30px; background:rgba(43,25,14,0.92); backdrop-filter:blur(3px); color:#F5F1EA; padding:52px 46px; border-radius:26px;">
       <span style="font-family:Poppins,sans-serif; font-size:11px; letter-spacing:0.24em; color:#C9A24D;">02 — A PERGUNTA</span>
       <h2 style="margin:0; font-size:clamp(26px,2.8vw,42px); font-weight:700; line-height:1.08; letter-spacing:-0.028em; text-wrap:pretty;">Talvez você esteja fazendo a pergunta <span style="font-family:'Playfair Display',serif; font-weight:500; font-style:italic; letter-spacing:0; color:#E6C277;">errada</span> sobre como começar no mercado imobiliário.</h2>
       <div style="display:flex; flex-direction:column; gap:20px; font-size:16.5px; line-height:1.66; color:rgba(245,241,234,0.78);">
@@ -171,7 +171,7 @@
         <span style="font-family:Poppins,sans-serif; font-size:11px; letter-spacing:0.24em; color:#7A6F66;">03 — O CONCEITO</span>
         <h2 style="margin:0; font-size:clamp(26px,2.8vw,42px); font-weight:700; line-height:1.08; letter-spacing:-0.028em; text-wrap:pretty;">Capital próprio é apenas uma das <span style="font-family:'Playfair Display',serif; font-weight:500; font-style:italic; letter-spacing:0; color:#A6231B;">peças</span> da operação.</h2>
       </div>
-      <div style="display:flex; flex-direction:column; gap:1px; background:rgba(26,22,20,0.14); border:1px solid rgba(26,22,20,0.14); border-radius:18px; overflow:hidden;">
+      <div style="display:flex; flex-direction:column; gap:1px; background:rgba(43,25,14,0.14); border:1px solid rgba(43,25,14,0.14); border-radius:18px; overflow:hidden;">
         <sc-for list="{{ etapasDir }}" as="et" hint-placeholder-count="4">
           <div style="{{ et.rowStyle }}">
             <div style="display:flex; align-items:baseline; justify-content:space-between; gap:20px;">
@@ -184,14 +184,14 @@
         </sc-for>
       </div>
       <p style="margin:0; font-size:16.5px; line-height:1.66; color:#4A403A; text-wrap:pretty;">A Viabilidade Estratégica do Projeto, conduzida pela VSE com o Método Portes Negócios e Construção, analisa alguns dos principais fatores que ajudam a entender o tamanho de uma operação compatível com o seu momento atual.</p>
-      <a href="analise/" data-portes-cta="cta_03" data-portes-position="3" data-portes-location="03 O conceito" style="align-self:flex-start; display:inline-flex; align-items:center; gap:12px; background:#1A1614; color:#F5F1EA; font-family:Poppins,sans-serif; font-size:12px; font-weight:500; letter-spacing:0.11em; padding:19px 28px; border-radius:999px;" style-hover="background:#C9A24D; color:#1A1614;">QUERO DESCOBRIR MEU POTENCIAL <span>→</span></a>
+      <a href="analise/" data-portes-cta="cta_03" data-portes-position="3" data-portes-location="03 O conceito" style="align-self:flex-start; display:inline-flex; align-items:center; gap:12px; background:#2b190e; color:#F5F1EA; font-family:Poppins,sans-serif; font-size:12px; font-weight:500; letter-spacing:0.11em; padding:19px 28px; border-radius:999px;" style-hover="background:#C9A24D; color:#2b190e;">QUERO DESCOBRIR MEU POTENCIAL <span>→</span></a>
     </div>
   </section>
 
   <section ref="{{ sec4Ref }}" data-screen-label="04 Para quem é" style="position:relative; z-index:10; min-height:100vh; display:grid; grid-template-columns:1fr minmax(0,660px); align-items:center; gap:3vw; padding:110px 5vw;">
-    <div style="justify-self:start; margin-left:1vw; display:flex; flex-direction:column; align-items:flex-start; gap:18px; padding:32px 34px 34px; border-radius:20px; background:rgba(245,241,234,0.74); backdrop-filter:blur(8px); box-shadow:0 10px 40px rgba(26,22,20,0.08);">
+    <div style="justify-self:start; margin-left:1vw; display:flex; flex-direction:column; align-items:flex-start; gap:18px; padding:32px 34px 34px; border-radius:20px; background:rgba(245,241,234,0.74); backdrop-filter:blur(8px); box-shadow:0 10px 40px rgba(43,25,14,0.08);">
       <div style="width:44px; height:1px; background:#C9A24D;"></div>
-      <h2 style="margin:0; max-width:10em; font-size:clamp(23px,2.5vw,36px); font-weight:700; line-height:1.12; letter-spacing:-0.028em; color:#1A1614; text-wrap:pretty;">Qual é o seu <span style="font-family:'Playfair Display',serif; font-weight:500; font-style:italic; letter-spacing:0; color:#A6231B;">perfil investidor</span> na multiplicação de patrimônio?</h2>
+      <h2 style="margin:0; max-width:10em; font-size:clamp(23px,2.5vw,36px); font-weight:700; line-height:1.12; letter-spacing:-0.028em; color:#2b190e; text-wrap:pretty;">Qual é o seu <span style="font-family:'Playfair Display',serif; font-weight:500; font-style:italic; letter-spacing:0; color:#A6231B;">perfil investidor</span> na multiplicação de patrimônio?</h2>
     </div>
 
     <div style="display:flex; flex-direction:column; gap:32px; background:rgba(237,229,216,0.92); backdrop-filter:blur(3px); padding:50px 44px; border-radius:26px;">
@@ -199,7 +199,7 @@
         <span style="font-family:Poppins,sans-serif; font-size:11px; letter-spacing:0.24em; color:#7A6F66;">04 — PARA QUEM É</span>
         <h2 style="margin:0; font-size:clamp(26px,2.8vw,42px); font-weight:700; line-height:1.08; letter-spacing:-0.028em;">Em qual desses <span style="font-family:'Playfair Display',serif; font-weight:500; font-style:italic; letter-spacing:0; color:#A6231B;">momentos</span> você está?</h2>
       </div>
-      <div style="display:flex; flex-direction:column; gap:1px; background:rgba(26,22,20,0.14); border:1px solid rgba(26,22,20,0.14); border-radius:18px; overflow:hidden;">
+      <div style="display:flex; flex-direction:column; gap:1px; background:rgba(43,25,14,0.14); border:1px solid rgba(43,25,14,0.14); border-radius:18px; overflow:hidden;">
         <sc-for list="{{ momentos }}" as="mo" hint-placeholder-count="3">
           <div style="background:#F5F1EA; padding:28px 28px; display:grid; grid-template-columns:auto 1fr; gap:22px; align-items:start;">
             <span style="font-family:Poppins,sans-serif; font-size:25px; color:#C9A24D; line-height:1;">{{ mo.num }}</span>
@@ -211,11 +211,11 @@
         </sc-for>
       </div>
       <p style="margin:0; font-size:clamp(18px,1.9vw,23px); font-weight:500; line-height:1.35; letter-spacing:-0.018em; text-wrap:pretty;">Objetivos diferentes. Uma pergunta em comum: qual é o potencial da sua estrutura financeira hoje?</p>
-      <a href="analise/" data-portes-cta="cta_04" data-portes-position="4" data-portes-location="publico" style="align-self:flex-start; display:inline-flex; align-items:center; gap:12px; background:#C9A24D; color:#1A1614; font-family:Poppins,sans-serif; font-size:12px; font-weight:500; letter-spacing:0.11em; padding:19px 28px; border-radius:999px;" style-hover="background:#1A1614; color:#F5F1EA;">FAZER MINHA VIABILIDADE ESTRATÉGICA <span>→</span></a>
+      <a href="analise/" data-portes-cta="cta_04" data-portes-position="4" data-portes-location="publico" style="align-self:flex-start; display:inline-flex; align-items:center; gap:12px; background:#C9A24D; color:#2b190e; font-family:Poppins,sans-serif; font-size:12px; font-weight:500; letter-spacing:0.11em; padding:19px 28px; border-radius:999px;" style-hover="background:#2b190e; color:#F5F1EA;">FAZER MINHA VIABILIDADE ESTRATÉGICA <span>→</span></a>
     </div>
   </section>
 
-  <div style="position:relative; z-index:10; background:#14100E; overflow:hidden;">
+  <div style="position:relative; z-index:10; background:#2b190e; overflow:hidden;">
   <div style="position:absolute; inset:0; pointer-events:none; background-image:linear-gradient(rgba(201,162,77,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(201,162,77,0.07) 1px, transparent 1px); background-size:46px 46px;"></div>
   <div style="position:absolute; inset:0; pointer-events:none; background:radial-gradient(90% 55% at 20% 10%, rgba(166,35,27,0.2) 0%, rgba(166,35,27,0) 60%), radial-gradient(80% 50% at 88% 88%, rgba(201,162,77,0.26) 0%, rgba(201,162,77,0) 64%);"></div>
 
@@ -228,7 +228,7 @@
 
     <div style="width:100%; max-width:1180px; display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:rgba(245,241,234,0.16); border:1px solid rgba(245,241,234,0.16); border-radius:20px; overflow:hidden;">
       <sc-for list="{{ fatores }}" as="fa" hint-placeholder-count="8">
-        <div style="background:rgba(26,22,20,0.5); padding:26px 24px; display:flex; flex-direction:column; gap:11px; min-height:172px;">
+        <div style="background:rgba(43,25,14,0.5); padding:26px 24px; display:flex; flex-direction:column; gap:11px; min-height:172px;">
           <span style="font-family:Poppins,sans-serif; font-size:10.5px; letter-spacing:0.18em; color:#C9A24D;">{{ fa.num }}</span>
           <h3 style="margin:0; font-size:17.5px; font-weight:600; letter-spacing:-0.015em; line-height:1.24; text-wrap:pretty;">{{ fa.titulo }}</h3>
           <p style="margin:0; font-size:14.5px; line-height:1.58; color:rgba(245,241,234,0.66); text-wrap:pretty;">{{ fa.texto }}</p>
@@ -236,7 +236,7 @@
       </sc-for>
     </div>
 
-    <a href="analise/" data-portes-cta="cta_05" data-portes-position="5" data-portes-location="conteudo_analise" style="display:inline-flex; align-items:center; gap:12px; background:#C9A24D; color:#1A1614; font-family:Poppins,sans-serif; font-size:12px; font-weight:500; letter-spacing:0.11em; padding:20px 30px; border-radius:999px;" style-hover="background:#F5F1EA;">INICIAR ANÁLISE <span>→</span></a>
+    <a href="analise/" data-portes-cta="cta_05" data-portes-position="5" data-portes-location="conteudo_analise" style="display:inline-flex; align-items:center; gap:12px; background:#C9A24D; color:#2b190e; font-family:Poppins,sans-serif; font-size:12px; font-weight:500; letter-spacing:0.11em; padding:20px 30px; border-radius:999px;" style-hover="background:#F5F1EA;">INICIAR ANÁLISE <span>→</span></a>
   </section>
 
   <section data-screen-label="06 Operações executadas" style="position:relative; z-index:1; min-height:100vh; display:flex; flex-direction:column; justify-content:center; gap:44px; padding:120px 0; color:#F5F1EA; overflow:hidden;">
@@ -255,11 +255,11 @@
               <span style="font-family:Poppins,sans-serif; font-size:9.5px; letter-spacing:0.18em; color:#7A6F66;">{{ cd.local }}</span>
               <span style="font-family:Poppins,sans-serif; font-size:9.5px; letter-spacing:0.18em; color:#C9A24D;">{{ cd.ano }}</span>
             </div>
-            <h3 style="margin:0; font-size:18px; font-weight:600; letter-spacing:-0.02em; line-height:1.22; color:#1A1614; text-wrap:pretty;">{{ cd.nome }}</h3>
+            <h3 style="margin:0; font-size:18px; font-weight:600; letter-spacing:-0.02em; line-height:1.22; color:#2b190e; text-wrap:pretty;">{{ cd.nome }}</h3>
             <sc-if value="{{ cd.temDados }}" hint-placeholder-val="{{ true }}">
               <div style="display:flex; flex-direction:column; gap:12px;">
                 <p style="margin:0; font-size:13px; line-height:1.5; color:#7A6F66; text-wrap:pretty;">{{ cd.resumo }}</p>
-                <div style="display:flex; gap:18px; padding-top:12px; border-top:1px solid rgba(26,22,20,0.12);">
+                <div style="display:flex; gap:18px; padding-top:12px; border-top:1px solid rgba(43,25,14,0.12);">
                   <sc-for list="{{ cd.dados }}" as="dd" hint-placeholder-count="3">
                     <div style="{{ dd.style }}">
                       <span style="{{ dd.rotuloStyle }}">{{ dd.rotulo }}</span>
@@ -280,13 +280,13 @@
   <section data-screen-label="07 Chamada final" style="position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; gap:28px; text-align:center; padding:130px 5vw 140px; color:#F5F1EA;">
     <span style="font-family:Poppins,sans-serif; font-size:11px; letter-spacing:0.24em; color:#C9A24D;">VIABILIDADE ESTRATÉGICA DO PROJETO</span>
     <h2 style="margin:0; max-width:16em; font-size:clamp(28px,3.2vw,46px); font-weight:700; line-height:1.08; letter-spacing:-0.03em; text-wrap:pretty;">Descubra o tamanho de operação <span style="font-family:'Playfair Display',serif; font-weight:500; font-style:italic; letter-spacing:0; color:#E6C277;">compatível</span> com o seu momento.</h2>
-    <a href="analise/" data-portes-cta="cta_06" data-portes-position="6" data-portes-location="07 Chamada final" style="display:inline-flex; align-items:center; gap:14px; background:#C9A24D; color:#1A1614; font-family:Poppins,sans-serif; font-size:13px; font-weight:500; letter-spacing:0.11em; padding:23px 38px; border-radius:999px;" style-hover="background:#F5F1EA;">DESCOBRIR MEU POTENCIAL IMOBILIÁRIO <span>→</span></a>
+    <a href="analise/" data-portes-cta="cta_06" data-portes-position="6" data-portes-location="07 Chamada final" style="display:inline-flex; align-items:center; gap:14px; background:#C9A24D; color:#2b190e; font-family:Poppins,sans-serif; font-size:13px; font-weight:500; letter-spacing:0.11em; padding:23px 38px; border-radius:999px;" style-hover="background:#F5F1EA;">DESCOBRIR MEU POTENCIAL IMOBILIÁRIO <span>→</span></a>
     <span style="font-family:Poppins,sans-serif; font-size:11px; letter-spacing:0.1em; color:rgba(245,241,234,0.55);">Leva aproximadamente 3 minutos.</span>
   </section>
 
   </div>
 
-  <footer class="site-footer" style="position:relative; z-index:10; background:#14100E; padding:56px 5vw 52px; border-top:1px solid rgba(201,162,77,0.35);">
+  <footer class="site-footer" style="position:relative; z-index:10; background:#2b190e; padding:56px 5vw 52px; border-top:1px solid rgba(201,162,77,0.35);">
     <div style="display:flex; flex-direction:column; gap:20px;">
       <div style="display:flex; align-items:center; gap:28px; flex-wrap:wrap;"><img src="brand/logo-vse.png" alt="VSE Negócios e Imóveis" style="height:120px; width:auto; display:block;" /><div class="metodo-badge footer-badge" role="img" aria-label="Método Portes Negócios e Construção"><img src="brand/logo-portes.png" alt="" /><span class="mb-sep"></span><span class="mb-text"><b>MÉTODO PORTES</b><i>NEGÓCIOS E CONSTRUÇÃO</i></span></div></div>
       <p style="margin:0; max-width:70em; font-family:Poppins,sans-serif; font-size:10px; line-height:1.8; letter-spacing:0.05em; color:rgba(245,241,234,0.6); text-wrap:pretty;">A VSE Negócios e Imóveis atua em parceria com a Portes Engenharia, aplicando o Método Portes Negócios e Construção na estruturação e execução de operações imobiliárias. As análises são baseadas nas informações declaradas pelo usuário e não constituem promessa de aprovação, liberação de recursos, rentabilidade ou valorização. Condições sujeitas a análise específica de cada operação.</p>
@@ -560,7 +560,7 @@ class Component extends DCLogic {
           valor: v,
           style: { display: 'flex', flexDirection: 'column', gap: '3px' },
           rotuloStyle: { fontFamily: 'Poppins,sans-serif', fontSize: '8.5px', letterSpacing: '0.16em', color: '#7A6F66' },
-          valorStyle: { fontFamily: 'Poppins,sans-serif', fontSize: '13px', fontWeight: 600, color: '#1A1614' },
+          valorStyle: { fontFamily: 'Poppins,sans-serif', fontSize: '13px', fontWeight: 600, color: '#2b190e' },
         })),
         href: '#',
         onEnter: () => this.setState({ hover: i }),
@@ -578,7 +578,7 @@ class Component extends DCLogic {
           boxShadow: hovered
             ? '0 30px 70px rgba(10,7,6,0.5), 0 0 0 4px rgba(166,35,27,0.16)'
             : '0 18px 44px rgba(10,7,6,' + (0.12 + 0.2 * (1 - dist)).toFixed(2) + ')',
-          color: '#1A1614',
+          color: '#2b190e',
           display: 'flex',
           flexDirection: 'column',
           overflow: 'hidden',
@@ -598,7 +598,7 @@ class Component extends DCLogic {
           fontFamily: "Poppins,sans-serif",
           fontSize: '10.5px',
           letterSpacing: '0.12em',
-          color: hovered ? '#C9A24D' : '#2A2220',
+          color: hovered ? '#C9A24D' : '#3d2616',
         },
       });
     }
@@ -629,10 +629,10 @@ class Component extends DCLogic {
         fontSize: 'clamp(19px,2vw,28px)',
         fontWeight: 400,
         letterSpacing: '-0.015em',
-        color: '#1A1614',
+        color: '#2b190e',
         textDecoration: 'line-through',
         textDecorationThickness: '2px',
-        textDecorationColor: '#1A1614',
+        textDecorationColor: '#2b190e',
         pointerEvents: 'none',
         clipPath: 'inset(0 ' + ((1 - strike) * 100).toFixed(1) + '% 0 0)',
         WebkitClipPath: 'inset(0 ' + ((1 - strike) * 100).toFixed(1) + '% 0 0)',
@@ -661,7 +661,7 @@ class Component extends DCLogic {
         itens: e.itens,
         arrow: e.arrow,
         rowStyle: {
-          background: e.dark ? '#1A1614' : '#F5F1EA',
+          background: e.dark ? '#2b190e' : '#F5F1EA',
           padding: '24px 26px',
           display: 'flex',
           flexDirection: 'column',
@@ -679,7 +679,7 @@ class Component extends DCLogic {
           fontWeight: 600,
           letterSpacing: '-0.015em',
           lineHeight: 1.2,
-          color: e.dark ? '#F5F1EA' : '#1A1614',
+          color: e.dark ? '#F5F1EA' : '#2b190e',
           textWrap: 'pretty',
         },
         itensStyle: {
