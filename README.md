@@ -13,10 +13,19 @@ Sem variáveis de ambiente a página abre, mas o envio do formulário responde 5
 
 | Variável | Para quê |
 |---|---|
+| `RESEND_API_KEY` | Chave do Resend, para enviar cada lead por e-mail. |
+| `LEAD_EMAIL_TO` | Opcional. Destinatários separados por vírgula (padrão: `negociosvse@gmail.com,comercial@portesnegocios.com.br`). |
+| `LEAD_EMAIL_FROM` | Opcional. Remetente (padrão: `leads@portesnegocios.com.br`; o domínio precisa estar verificado no Resend). |
 | `CLICKUP_API_TOKEN` | Token pessoal/API do ClickUp. Só no servidor, nunca no código. |
 | `CLICKUP_LIST_ID` | ID da lista (ou da view) onde os cards serão criados. |
 | `LEAD_TASK_PREFIX` | Opcional. Prefixo do nome do card (padrão: `Lead LP VSE`). |
 | `PORT` | Opcional (padrão 8000; o Dockerfile usa 3000). |
+
+## Como o lead é entregue
+
+Por e-mail (Resend) e/ou ClickUp, conforme as variáveis definidas.
+Fotos da parceria: salvar em `brand/equipe/vse.jpg` e `brand/equipe/joyce.jpg` (quadradas).
+Link direto por perfil: `/?perfil=morar` ou `/?perfil=investir`.
 
 ## Como o lead chega ao ClickUp
 

@@ -98,7 +98,7 @@ function validateLead(data) {
 
   const tracking = {};
   const source = data.tracking && typeof data.tracking === 'object' ? data.tracking : {};
-  for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'diagnostic_session_id']) {
+  for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'perfil', 'diagnostic_session_id']) {
     if (typeof source[key] !== 'string') continue;
     const value = source[key].replace(/[\r\n\u0000-\u001f\u007f]/g, ' ').trim().slice(0, 500);
     if (key === 'diagnostic_session_id' && !/^[a-zA-Z0-9_-]{1,100}$/.test(value)) continue;
@@ -236,6 +236,55 @@ async function createClickUpTask(lead, req) {
   return { verified: false };
 }
 
+const DEFAULT_LEAD_EMAILS = 'negociosvse@gmail.com,comercial@portesnegocios.com.br';
+
+function emailConfigured() {
+  return Boolean(String(process.env.RESEND_API_KEY || '').trim());
+}
+
+// Envia o lead por e-mail pela API do Resend (sem dependências).
+async function sendLeadEmail(lead, req) {
+  const to = String(process.env.LEAD_EMAIL_TO || DEFAULT_LEAD_EMAILS).split(',').map((item) => item.trim()).filter(Boolean);
+  const perfil = lead.tracking.perfil ? ` (${lead.tracking.perfil})` : '';
+  const response = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${String(process.env.RESEND_API_KEY).trim()}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      from: process.env.LEAD_EMAIL_FROM || 'Site VSE <leads@portesnegocios.com.br>',
+      to,
+      reply_to: lead.email,
+      subject: `Novo lead${perfil}: ${lead.nome.replace(/[\r\n]+/g, ' ')}`,
+      text: buildTaskDescription(lead, req).replace(/^#+ |\*\*/gm, '').replace(/\*\*/g, ''),
+    }),
+    signal: AbortSignal.timeout(12000),
+  });
+  if (!response.ok) {
+    console.error(`E-mail API error ${response.status}: ${(await response.text()).slice(0, 500)}`);
+    const error = new Error('EMAIL_REQUEST_FAILED');
+    error.diagnostic = `EMAIL_${response.status}`;
+    throw error;
+  }
+  const sent = await response.json().catch(() => ({}));
+  const id = String(sent.id || Date.now());
+  return { lead_id: id, event_id: `email_lead_${id}` };
+}
+
+// ClickUp é opcional quando o e-mail está configurado. Basta um dos dois registrar o lead.
+async function deliverLead(lead, req) {
+  const hasClickUp = Boolean(process.env.CLICKUP_API_TOKEN && process.env.CLICKUP_LIST_ID);
+  if (!emailConfigured()) return createClickUpTask(lead, req);
+  if (!hasClickUp) return sendLeadEmail(lead, req);
+  const [task, mail] = await Promise.allSettled([createClickUpTask(lead, req), sendLeadEmail(lead, req)]);
+  if (mail.status === 'rejected') console.error('Lead e-mail failed:', mail.reason.message, lead.tracking.diagnostic_session_id);
+  if (task.status === 'fulfilled') return task.value;
+  console.error('ClickUp failed:', task.reason.message, lead.tracking.diagnostic_session_id);
+  if (mail.status === 'fulfilled') return mail.value;
+  throw task.reason;
+}
+
 async function handleLead(req, res) {
   if (req.method !== 'POST') {
     res.writeHead(405, { Allow: 'POST' });
@@ -253,7 +302,7 @@ async function handleLead(req, res) {
     if (lead && lead.bot) return sendJson(res, 200, { ok: true });
     if (!lead) return sendJson(res, 400, { ok: false, error: 'Confira os dados informados.' });
 
-    const trackingResult = await createClickUpTask(lead, req);
+    const trackingResult = await deliverLead(lead, req);
     return sendJson(res, 201, { ok: true, created: true, ...trackingResult });
   } catch (error) {
     if (error.message === 'PAYLOAD_TOO_LARGE') {
@@ -263,12 +312,15 @@ async function handleLead(req, res) {
       return sendJson(res, 400, { ok: false, error: 'Dados de envio invalidos.' });
     }
     if (error.message === 'CLICKUP_NOT_CONFIGURED') {
-      console.error('Set CLICKUP_API_TOKEN and CLICKUP_LIST_ID before receiving leads.');
+      console.error('Set RESEND_API_KEY (or CLICKUP_API_TOKEN and CLICKUP_LIST_ID) before receiving leads.');
       return sendJson(res, 503, {
         ok: false,
         error: 'Integracao temporariamente indisponivel.',
         diagnostic: 'CLICKUP_NOT_CONFIGURED',
       });
+    }
+    if (error.message === 'EMAIL_REQUEST_FAILED') {
+      return sendJson(res, 424, { ok: false, error: 'Nao foi possivel enviar agora.', diagnostic: error.diagnostic });
     }
     if (error.message === 'CLICKUP_REQUEST_FAILED') {
       return sendJson(res, 424, {
