@@ -113,8 +113,8 @@
   .perfil-toggle button { border:0; border-radius:999px; padding:12px 10px; cursor:pointer; font-family:Poppins,sans-serif; font-size:11px; font-weight:600; letter-spacing:0.11em; background:transparent; color:#4A403A; }
   .perfil-toggle button[aria-pressed="true"] { background:var(--dark); color:#F5F1EA; }
   .parceiros { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; width:100%; max-width:1000px; }
-  .parceiro { display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center; padding:0 0 26px; border-radius:999px 999px 22px 22px; background:#FBF8F2; border:1px solid rgba(201,162,77,0.55); overflow:hidden; }
-  .parceiro img { width:100%; aspect-ratio:4/5; object-fit:cover; object-position:center top; display:block; margin-bottom:10px; }
+  .parceiro { display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center; padding:30px 0 26px; border-radius:22px; background:#FBF8F2; border:1px solid rgba(201,162,77,0.55); overflow:hidden; }
+  .parceiro img { width:min(190px,70%); aspect-ratio:1/1; border-radius:50%; object-fit:cover; object-position:center 20%; display:block; margin-bottom:14px; border:3px solid #FBF8F2; box-shadow:0 0 0 1.5px rgba(201,162,77,0.7), 0 10px 24px rgba(43,25,14,0.14); }
   .parceiro h3 { margin:0; padding:0 16px; font-size:19px; font-weight:600; line-height:1.25; }
   .parceiro .funcao { padding:0 16px; font-size:13.5px; color:#7A6F66; }
   .parceiro .reg { font-size:11px; letter-spacing:0.14em; color:var(--accent); }
@@ -281,7 +281,7 @@
     <div style="display:flex; flex-direction:column; align-items:center; gap:18px; text-align:center; max-width:760px;">
       <span style="font-family:Poppins,sans-serif; font-size:11px; letter-spacing:0.24em; color:#7A6F66;">A PARCERIA</span>
       <h2 style="margin:0; font-size:clamp(26px,2.8vw,42px); font-weight:700; line-height:1.1; letter-spacing:-0.028em; text-wrap:balance;">Do imóvel certo à <span style="font-family:'Playfair Display',serif; font-weight:500; font-style:italic; letter-spacing:0; color:var(--accent);">obra entregue</span>.</h2>
-      <p style="margin:0; font-size:16.5px; line-height:1.68; color:#4A403A; text-wrap:pretty;">A VSE Negócios e Imóveis e a Portes Engenharia se uniram para acompanhar você do começo ao fim: a VSE cuida da busca e da negociação do imóvel, e a Portes, representada por Joyce, da viabilidade de crédito junto à Caixa e da construção da obra.</p>
+      <p style="margin:0; font-size:16.5px; line-height:1.68; color:#4A403A; text-wrap:pretty;">A VSE Negócios e Imóveis e a Portes Engenharia se uniram para acompanhar você do começo ao fim: a VSE cuida da busca e da negociação do imóvel, e a Portes, representada por Joyce, da viabilidade de crédito imobiliário e da construção da obra.</p>
     </div>
     <div class="parceiros">
       <div class="parceiro">
@@ -328,7 +328,7 @@ const COPY = {
     qP1: 'Quando alguém pensa em ter uma casa de R$ 300 mil, R$ 500 mil ou R$ 700 mil, normalmente surge uma primeira dúvida:',
     qQuote: '“Como vou juntar todo esse dinheiro?”',
     qP2: 'Mas nem sempre é preciso ter o valor inteiro guardado para começar.',
-    qP3: 'O crédito imobiliário, inclusive pela Caixa, pode financiar uma parte relevante da compra ou da construção, conforme a análise do seu perfil.',
+    qP3: 'O crédito imobiliário pode financiar uma parte relevante da compra ou da construção, conforme a análise do seu perfil.',
     cA: 'A entrada é apenas uma das ', cAccent: 'peças', cB: ' do caminho.',
     cText: 'A Viabilidade Estratégica, conduzida pela VSE com o Método Portes Negócios e Construção, analisa os principais fatores que ajudam a entender qual imóvel cabe no seu momento atual.',
     cCta: 'QUERO SABER O QUE CABE NO MEU BOLSO',
